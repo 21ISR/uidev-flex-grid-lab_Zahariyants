@@ -5,6 +5,9 @@
 }
 
 body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
     font-family: Arial, sans-serif;
     background: #f0f0f0;
     height: 100vh;
@@ -12,6 +15,9 @@ body {
 
 /* GRID-контейнер для всей страницы */
 .container {
+    display: grid;
+    grid-template-rows: 1fr 7fr 1fr;
+    grid-template-columns: 1fr 4fr;
     width: 800px;
     height: 600px;
     border: 2px solid #000;
@@ -20,6 +26,10 @@ body {
 
 /* Хедер (флекс) */
 .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    grid-column: span 2;
     background: #ddd;
     padding: 10px;
 }
@@ -32,36 +42,52 @@ body {
 
 /* Главное окно чата */
 .chat-window {
+    display: grid;
+    grid-template-rows: repeat(11 1fr);
     background: #fff;
     padding: 10px;
 }
 
 /* Сообщения */
 .messages {
+    display: grid;
+    margin-bottom: 10px;
+    grid-row: span 10;
     overflow-y: auto;
     background: #eaeaea;
     padding: 10px;
-    margin-bottom: 10px;
 }
 
 /* Отдельное сообщение */
 .message {
+    display: flex;
+    justify-self: left;
     background: #cce5ff;
     padding: 5px;
     border-radius: 5px;
 }
 
+.message--foreign{
+    justify-self: right;
+}
+
 /* Поле ввода */
 .message-input {
+    display: grid;
+    grid-row: 11;
     width: 100%;
     padding: 10px;
 }
 
 /* Футер */
 .footer {
+    display: grid;
+    text-align: center;
+    grid-column: span 2;
+    justify-content: center;
+    align-content: center;
     background: #ddd;
     padding: 10px;
-    text-align: center;
 }
 
 ul {
